@@ -1,0 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@200;300;400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #050404;
+  --text-primary: #ffffff;
+  --text-secondary: #a8a096;
+  --accent: #d4af37; /* Metallic gold */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Layout */
+#main-scroll-container {
+  position: relative;
+  width: 100%;
+}
+
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.canvas-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Premium Vignette Overlay */
+.video-overlay {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  margin-top: -100vh;
+  background: radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 80%, rgba(0,0,0,0.8) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.story-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: -100vh; /* Pulls sections over the sticky container */
+}
+
+/* =========================================
+   POST SECTIONS STYLING
+   ========================================= */
+.post-sections {
+  position: relative;
+  background-color: var(--bg-color);
+  z-index: 5; 
+  padding-bottom: 5rem;
+}
+
+.post-section {
+  width: 100%;
+  padding: 8rem 10vw;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 5rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  font-weight: 400;
+  text-shadow: 0 10px 20px rgba(0,0,0,1); /* Deep shadow to pop off background */
+  letter-spacing: normal;
+}
+.center-text { text-align: center; }
+
+/* Text Highlighting Feature */
+.highlight {
+  color: var(--text-primary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); /* Subtle gold glowing effect */
+}
+
+.post-section p {
+  color: #e3dcd3; /* Brightened text for extremely good readability */
+  font-size: 1.15rem;
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+
+/* 1. Split Section */
+.split-section {
+  display: flex;
+  align-items: center;
+  gap: 5vw;
+}
+.split-text { flex: 1; }
+.split-image { 
+  flex: 1; 
+  display: flex;
+  justify-content: center;
+}
+.split-image img {
+  width: auto;
+  max-width: 100%;
+  max-height: 500px;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8); /* Heavy shadow to pop the image */
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* 2. Parallax Section */
+.parallax-section {
+  position: relative;
+  height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 0;
+}
+.parallax-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  z-index: -1;
+  filter: brightness(0.25); /* Darkened significantly so text POPS */
+}
+.parallax-content p {
+  font-size: 1.4rem !important;
+  color: #ffffff !important;
+  max-width: 750px;
+  margin: 0 auto;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.9);
+}
+
+/* 3. Stacking Cards Section */
+.collection-intro {
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+  font-size: 1.3rem !important;
+}
+
+.stacking-cards-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4rem;
+  padding-bottom: 10vh; 
+  position: relative;
+}
+
+.stacked-card {
+  position: sticky;
+  width: 90%;
+  max-width: 1000px;
+  height: 500px;
+  margin-bottom: 10vh;
+  background-color: #0d0d0d;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 -15px 40px rgba(0,0,0,0.9);
+  display: flex;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.stacked-card:last-child {
+  margin-bottom: 0;
+}
+
+.stacked-card-img {
+  width: 50%;
+  height: 100%;
+}
+
+.stacked-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stacked-card-content {
+  width: 50%;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, #151515 0%, #080808 100%);
+}
+
+.stacked-card-content h4 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem;
+  color: var(--accent);
+  margin: 0 0 1rem 0;
+  font-weight: 400;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.stacked-card-content p {
+  color: #bfaea0 !important;
+  font-size: 1.1rem !important;
+  line-height: 1.6 !important;
+  font-family: 'Montserrat', sans-serif;
+}
+
+@media (max-width: 900px) {
+  .stacked-card {
+    flex-direction: column;
+    height: auto;
+  }
+  .stacked-card-img {
+    width: 100%;
+    height: 350px;
+  }
+  .stacked-card-content {
+    width: 100%;
+    padding: 2rem;
+  }
+  .stacked-card-content h4 {
+    font-size: 2.8rem;
+  }
+}
+
+/* Footer */
+.luxury-footer {
+  text-align: center;
+  padding: 5rem 10vw 2rem 10vw;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  margin-top: 5rem;
+}
+.luxury-footer p {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+.newsletter {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+.newsletter input {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 1rem 2rem;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  width: 300px;
+  border-radius: 30px;
+}
+.newsletter input:focus { outline: none; border-color: var(--accent); }
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.footer-links span { cursor: pointer; transition: color 0.3s; }
+.footer-links span:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .split-section { flex-direction: column; text-align: center; }
+  .collection-grid { grid-template-columns: 1fr; }
+  .newsletter { flex-direction: column; align-items: center; }
+}
+
+.scene-panel {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8vw;
+  box-sizing: border-box;
+}
+
+/* Alignment utilities */
+.align-center { justify-content: center; text-align: center; }
+.align-left { justify-content: flex-start; text-align: left; }
+.align-right { justify-content: flex-end; text-align: right; }
+
+/* Content Styling - Editorial Look */
+.content {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.glass-card {
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 3.5rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.content > * {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.align-center .content { align-items: center; }
+.align-left .content { align-items: flex-start; }
+.align-right .content { align-items: flex-end; }
+
+/* Subtitle / Scene Number */
+.scene-number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.scene-number::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background-color: var(--accent);
+}
+.align-center .scene-number::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.content h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 6.5rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.1;
+  color: var(--accent); /* Gold looks amazing for cursive */
+  text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  letter-spacing: normal; /* Cursive must not have letter-spacing so letters connect */
+}
+
+.content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 300;
+  max-width: 80%;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+
+.content p strong {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+.content p b {
+  font-weight: 500;
+  color: #f0e6d2; /* Slightly warm, bright color */
+  letter-spacing: 0.2px;
+}
+.align-center .content p { text-align: center; }
+.align-right .content p { text-align: right; }
+
+/* Luxury CTA Button - Innovative Bracket Style */
+.cta-button {
+  margin-top: 2rem;
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  padding: 1.2rem 4rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  font-family: 'Montserrat', sans-serif;
+  position: relative;
+}
+
+/* Left Bracket */
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 20px;
+  height: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-right: none;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: -1;
+}
+
+/* Right Bracket */
+.cta-button::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 20px;
+  height: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-left: none;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: -1;
+}
+
+.cta-button:hover {
+  color: var(--bg-color);
+  font-weight: 500;
+}
+
+/* On hover, brackets close together and fill with gold */
+.cta-button:hover::before, .cta-button:hover::after {
+  width: 51%;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: fixed;
+  top: 50%;
+  right: 4vw;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
+.scroll-progress {
+  width: 100%;
+  background: var(--accent);
+  height: 0%;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .scene-panel { padding: 0 6vw; }
+  .content h2 { font-size: 2.5rem; }
+  .content p { font-size: 1rem; max-width: 100%; }
+  .scroll-indicator { display: none; }
+}
+
+/* =========================================
+   INNOVATIVE LOADER
+   ========================================= */
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.loader-door {
+  position: absolute;
+  top: 0;
+  width: 50vw;
+  height: 100vh;
+  background-color: var(--bg-color);
+  z-index: 1;
+}
+
+.loader-door.left {
+  left: 0;
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.loader-door.right {
+  right: 0;
+}
+
+.loader-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.loader-words {
+  display: flex;
+  gap: 2rem;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 10px;
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.loader-number {
+  font-family: 'Great Vibes', cursive;
+  font-size: 10rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+}
+
+.loader-number .percent {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  margin-left: 10px;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .loader-words {
+    font-size: 0.8rem;
+    gap: 1rem;
+    letter-spacing: 5px;
+  }
+  .loader-number {
+    font-size: 6rem;
+  }
+}
